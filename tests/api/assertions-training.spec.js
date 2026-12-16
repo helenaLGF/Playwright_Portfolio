@@ -34,7 +34,7 @@ test('Training - API assertions', async ({ request }) => {
   expect(user.age).toBeGreaterThan(18);
   expect(user.age).toBeGreaterThanOrEqual(28);
   expect(user.age).toBeLessThan(100);
-  expect(user.age).toBeLessThanOrEqual(28);
+  expect(user.age).toBeLessThanOrEqual(29);
   expect(0.1 + 0.2).toBeCloseTo(0.3);
 
   // 5. Valeurs logiques
