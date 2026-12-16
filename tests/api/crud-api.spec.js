@@ -34,7 +34,7 @@ test.describe('Tests API REST - DummyJSON', () => {
       timeout: REQUEST_TIMEOUT
     });
 
-    expect(response.status()).toBe(200);
+    expect(response.status()).toBe(201);
 
     const body = await response.json();
 
