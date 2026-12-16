@@ -1,65 +1,71 @@
 # Playwright Portfolio
+https://helenalgf.github.io/Playwright_Portfolio
 
-## About the project
+## About the Project
 
-This repository contains a collection of end-to-end (E2E) automated tests developed with **Playwright** and **JavaScript**.
+This repository contains a collection of automated **REST API tests** developed with **Playwright** and **JavaScript**.
 
-The objective is to demonstrate practical skills in UI test automation, including browser interactions, element selection, assertions, user workflows, and test reporting.
+The objective is to demonstrate practical QA Automation skills through realistic API testing scenarios, including HTTP methods, authentication, data extraction, resource relationships, assertions, and automated test reporting.
 
-The project is part of a QA Automation portfolio and focuses on realistic test scenarios rather than isolated technical examples.
+The project focuses on validating API behavior and handling data across multiple requests.
 
 ## Tech Stack
 
-- **Playwright** – End-to-end browser automation
+- **Playwright** – API test automation using APIRequestContext
 - **JavaScript** – Test scripting
 - **Node.js** – JavaScript runtime
 - **npm** – Dependency management
-- **Chromium** – Browser used for test execution
+- **Allure** – Test reporting
+- **GitHub Actions** – Continuous Integration
+- **DummyJSON** – REST API used for test scenarios
 
 ## Project Structure
 
 ```text
 playwright/
 ├── tests/
-│   ├── demoblaze.spec.js
-│   ├── homepage.spec.js
-│   ├── locators.spec.js
-│   └── portfolio.spec.js
+│   └── api/
+│       ├── crud-api.spec.js
+│       └── user-data-flow.spec.js
+├── .github/
+│   └── workflows/
+│       └── allure-pages.yml
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
 └── playwright.config.js
 ```
 
-## Automated Test Scenarios
+## Automated API Test Scenarios
 
-### 1. Homepage Tests
-Basic browser navigation and page validation, including page title and element visibility checks.
+### 1. CRUD API Tests
 
-### 2. Locator Tests
-Practical examples of Playwright locators:
-- `getByRole()`
-- `getByText()`
-- `getByLabel()`
-- CSS selectors
+Automated tests covering the main HTTP methods:
 
-These tests demonstrate how to identify and interact with web elements reliably.
+- **GET** – Retrieve resources.
+- **POST** – Create a resource.
+- **PUT** – Replace an existing resource.
+- **PATCH** – Partially update a resource.
+- **DELETE** – Delete a resource.
 
-### 3. Portfolio Tests
-Automated checks against a GitHub portfolio and its associated Allure report, including navigation and repository visibility.
+The tests validate HTTP status codes and returned data.
 
-### 4. DemoBlaze – E-commerce Purchase Workflow
-An end-to-end test reproducing a realistic customer purchase journey:
+### 2. Authentication and Data Flow
 
-1. Open the DemoBlaze online store.
-2. Select a Samsung Galaxy S6.
-3. Add the product to the shopping cart.
-4. Verify the cart contents and product price.
-5. Fill in the customer and payment information.
-6. Confirm the purchase.
-7. Validate the purchase confirmation and return to the homepage.
+A multi-step API scenario demonstrating how to retrieve, extract, and reuse data across several API requests.
 
-This scenario covers browser interactions, native dialogs, form handling, assertions, and page navigation.
+The scenario includes:
+
+1. Authenticate a user through the login endpoint.
+2. Retrieve and extract the access token and user ID.
+3. Reuse the token to access the authenticated user's profile.
+4. Retrieve the user's posts using the extracted ID.
+5. Extract a comment and its associated post ID.
+6. Retrieve the related post.
+7. Retrieve the commenter's profile.
+8. Verify data consistency and relationships between API resources.
+
+This scenario demonstrates authentication, Bearer token handling, JSON data extraction, chained API requests, and cross-resource validation.
 
 ## Installation
 
@@ -76,58 +82,67 @@ Install dependencies:
 npm install
 ```
 
-Install Playwright browsers if needed:
-
-```bash
-npx playwright install chromium
-```
-
 ## Running the Tests
 
-Run all tests:
+Run all API tests:
 
 ```bash
-npx playwright test
+npm run test:api
 ```
 
-Run a specific test file:
+Run the CRUD tests:
 
 ```bash
-npx playwright test tests/demoblaze.spec.js
+npx playwright test tests/api/crud-api.spec.js
 ```
 
-Run tests with the browser visible:
+Run the authentication and data flow scenario:
 
 ```bash
-npx playwright test --headed
-```
-
-Run a specific test by name:
-
-```bash
-npx playwright test --grep "test name"
+npx playwright test tests/api/user-data-flow.spec.js
 ```
 
 ## Test Reports
 
-The project uses Playwright's HTML reporter.
+The project uses Allure to generate detailed test reports.
 
-After test execution, open the report with:
+After test execution, generate the report:
 
 ```bash
-npx playwright show-report
+npx allure generate ./allure-results --clean -o ./allure-report
 ```
+
+Open the report:
+
+```bash
+npx allure open ./allure-report
+```
+
+## Continuous Integration
+
+GitHub Actions automates the API test execution and Allure report generation.
+
+The workflow:
+
+1. Checks out the repository.
+2. Installs Node.js dependencies.
+3. Executes the API tests.
+4. Generates the Allure report.
+5. Publishes the report through GitHub Pages.
 
 ## Project Goals
 
-This portfolio aims to demonstrate:
+This portfolio demonstrates practical skills in:
 
-- Writing and maintaining automated end-to-end tests.
-- Using reliable Playwright locators.
-- Validating UI behavior and business workflows.
-- Handling browser dialogs and forms.
-- Checking navigation and page state.
-- Organizing tests into reusable and maintainable test files.
+- REST API test automation with Playwright.
+- HTTP methods and CRUD operations.
+- API authentication and Bearer tokens.
+- JSON data extraction and reuse.
+- Chained API requests.
+- Validation of relationships between resources.
+- Positive and negative API testing.
+- Automated execution with GitHub Actions.
+- Allure test reporting.
 
 ---
 
